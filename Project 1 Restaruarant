@@ -1,0 +1,61 @@
+import java.util.ArrayList;
+import java.util.scanner;
+
+Public class Restaurant {
+    Private String name;
+    Private String mealType;
+    Private int averagePrice;
+
+    public Restaurant(String name, String mealType, int averagePrice) {
+        this.name = name;
+        this.mealType = mealType;
+        this.averagePrice = averagePrice;
+    }
+    public String getName() {
+        return name;
+    }
+    public void setName(String name) {
+        this.name = name;
+    }
+    public String getMealType() {
+        return mealType;
+    }
+    public void setMealType(String mealType) {
+        this.mealType = mealType;
+    }
+    public int getAveragePrice() {
+        return averagePrice;
+    }
+    public void setAveragePrice(int averagePrice) {
+        this.averagePrice = averagePrice;
+    }
+    @override
+    public String toString() {
+        return "Italian Restaurant:" + "Name:" + name + ", Meal Type:" + mealType + ", Average Price:" + averagePrice;
+    }
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("=== Restaurant Data Entry System ===");
+         System.out.print("Enter the Restaurant Name: ");
+        String inputName = scanner.nextLine();
+        System.out.print("Enter the Meal Type: ");
+        String inputMealType = scanner.nextLine();
+        System.out.print("Enter the Average Price: ");
+        int inputAveragePrice = scanner.nextInt();
+        scanner.nextLine(); // Consume the newline character
+
+    Restaurant userRestaurant = new Restaurant(inputName, inputMealType, inputAveragePrice);
+        System.out.println(userRestaurant);
+         ArrayList<Restaurant> restaurantList = new ArrayList<>();
+         restaurantList.add(userRestaurant);
+          System.out.println("\nSuccessfully added restaurant to collection:");
+        for (Restaurant r : restaurantList) {
+            System.out.println(r);
+        }
+
+        scanner.close();
+    }
+}
+    }
+}
