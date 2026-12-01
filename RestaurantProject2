@@ -1,0 +1,177 @@
+public class RestaurantProject2 {
+    public static void main(String[] args) {
+        // Create a new restaurant
+        Restaurant restaurant = new Restaurant("Gourmet Bistro", 4, 2.5, 15.0, 20, "11:00 AM - 10:00 PM");
+
+        // Display restaurant information
+        System.out.println(restaurant);
+    }
+}
+
+class Restaurant {
+    private String name;
+    private int rating;
+    private double distance;
+    private double price;
+    private int waitTime;
+    private String hours;
+
+    public Restaurant(String name, int rating, double distance, double price, int waitTime, String hours) {
+        this.name = name;
+        this.rating = rating;
+        this.distance = distance;
+        this.price = price;
+        this.waitTime = waitTime;
+        this.hours = hours;
+    }
+
+    // Getters
+    public String getName() {
+        return name;
+    }
+
+    public int getRating() {
+        return rating;
+    }
+
+    public double getDistance() {
+        return distance;
+    }
+
+    public double getPrice() {
+        return price;
+    }
+
+    public int getWaitTime() {
+        return waitTime;
+    }
+
+    public String getHours() {
+        return hours;
+    }
+
+    // Setters
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setRating(int rating) {
+        this.rating = rating;
+    }
+
+    public void setDistance(double distance) {
+        this.distance = distance;
+    }
+
+    public void setPrice(double price) {
+        this.price = price;
+    }
+
+    public void setWaitTime(int waitTime) {
+        this.waitTime = waitTime;
+    }
+
+    public void setHours(String hours) {
+        this.hours = hours;
+    }
+
+    @Override
+    public String toString() {
+        return "Restaurant: " + name + "\n" +
+               "Rating: " + rating + "/5\n" +
+               "Distance: " + distance + " miles\n" +
+               "Average Price: $" + String.format("%.2f", price) + "\n" +
+               "Wait Time: " + waitTime + " mins\n" +
+               "Hours: " + hours;
+    }
+}
+
+
+
+
+
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.ArrayList;
+import java.util.Random;
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        // Instantiate the ArrayList of Restaurants in the main method
+        ArrayList<Restaurant> restaurantList = new ArrayList<>();
+
+        // Call method to scan file, create objects, and populate the list
+        loadRestaurants("src/restaurants.txt", restaurantList);
+
+        // Call method to print a random Restaurant object from the list
+        printRandomRestaurant(restaurantList);
+    }
+
+    /**
+     * Scans the comma-separated text file, instantiates Restaurant objects,
+     * and adds each object to the provided ArrayList.
+     */
+    public static void loadRestaurants(String filePath, ArrayList<Restaurant> list) {
+        File file = new File(filePath);
+
+        try (Scanner fileScanner = new Scanner(file)) {
+            // Set delimiter to comma so Scanner reads field by field
+            fileScanner.useDelimiter(",");
+
+            while (fileScanner.hasNext()) {
+                String name = fileScanner.next().trim();
+
+                // Stop if we hit an empty trailing token after the final comma
+                if (name.isEmpty()) {
+                    break;
+                }
+
+                int rating = Integer.parseInt(fileScanner.next().trim());
+                double distance = Double.parseDouble(fileScanner.next().trim());
+                double price = Double.parseDouble(fileScanner.next().trim());
+                int waitTime = Integer.parseInt(fileScanner.next().trim());
+                String hours = fileScanner.next().trim();
+
+                Restaurant restaurant = new Restaurant(name, rating, distance, price, waitTime, hours);
+                list.add(restaurant);
+            }
+        } catch (FileNotFoundException e) {
+            System.out.println("Error: Could not find the file at " + filePath);
+        }
+    }
+
+    /**
+     * Uses a Random object to select and print one Restaurant from the list.
+     */
+    public static void printRandomRestaurant(ArrayList<Restaurant> list) {
+        if (list.isEmpty()) {
+            System.out.println("The restaurant list is empty.");
+            return;
+        }
+
+        Random random = new Random();
+        int randomIndex = random.nextInt(list.size());
+        Restaurant chosen = list.get(randomIndex);
+
+        System.out.println("--- Random Restaurant Pick ---");
+        System.out.println(chosen);
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
